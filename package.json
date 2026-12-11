@@ -1,0 +1,8 @@
+{
+  "name": "iot-datacenter-cloud",
+  "version": "1.0.0",
+  "description": "Dashboard monitoring Data Center (Node-RED) dengan MQTTS dan HTTPS",
+  "dependencies": {
+    "node-red-dashboard": "^3.6.0"
+  }
+}

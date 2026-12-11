@@ -1,0 +1,901 @@
+[
+ {
+  "id": "tab_flow",
+  "type": "tab",
+  "label": "Smart DC Monitoring",
+  "disabled": false,
+  "info": ""
+ },
+ {
+  "id": "tls1",
+  "type": "tls-config",
+  "name": "TLS verifikasi server (CA publik)",
+  "cert": "",
+  "key": "",
+  "ca": "",
+  "certname": "",
+  "keyname": "",
+  "caname": "",
+  "servername": "",
+  "verifyservercert": true,
+  "alpnprotocol": ""
+ },
+ {
+  "id": "broker1",
+  "type": "mqtt-broker",
+  "name": "ConnectMQ (MQTTS 8883)",
+  "broker": "broker.connectmq.com",
+  "port": "8883",
+  "tls": "tls1",
+  "clientid": "connectmq_client_136671",
+  "autoConnect": true,
+  "usetls": true,
+  "protocolVersion": "4",
+  "keepalive": "30",
+  "cleansession": true,
+  "autoUnsubscribe": true,
+  "birthTopic": "",
+  "birthQos": "0",
+  "birthPayload": "",
+  "birthMsg": {},
+  "closeTopic": "",
+  "closeQos": "0",
+  "closePayload": "",
+  "closeMsg": {},
+  "willTopic": "",
+  "willQos": "0",
+  "willPayload": "",
+  "willMsg": {},
+  "userProps": "",
+  "sessionExpiry": ""
+ },
+ {
+  "id": "ui_base",
+  "type": "ui_base",
+  "theme": {
+   "name": "theme-dark",
+   "lightTheme": {
+    "default": "#0094CE",
+    "baseColor": "#0094CE",
+    "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+    "edited": false,
+    "reset": false
+   },
+   "darkTheme": {
+    "default": "#097479",
+    "baseColor": "#097479",
+    "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+    "edited": false,
+    "reset": false
+   },
+   "customTheme": {
+    "name": "Untitled Theme 1",
+    "default": "#4B7930",
+    "baseColor": "#4B7930",
+    "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+   },
+   "themeState": {
+    "base-color": {
+     "default": "#097479",
+     "value": "#097479",
+     "edited": false
+    },
+    "page-titlebar-backgroundColor": {
+     "value": "#097479",
+     "edited": false
+    },
+    "page-backgroundColor": {
+     "value": "#111111",
+     "edited": false
+    },
+    "page-sidebar-backgroundColor": {
+     "value": "#333333",
+     "edited": false
+    },
+    "group-textColor": {
+     "value": "#0eb8c0",
+     "edited": false
+    },
+    "group-borderColor": {
+     "value": "#555555",
+     "edited": false
+    },
+    "group-backgroundColor": {
+     "value": "#333333",
+     "edited": false
+    },
+    "widget-textColor": {
+     "value": "#eeeeee",
+     "edited": false
+    },
+    "widget-backgroundColor": {
+     "value": "#097479",
+     "edited": false
+    },
+    "widget-borderColor": {
+     "value": "#333333",
+     "edited": false
+    },
+    "base-font": {
+     "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+    }
+   },
+   "angularTheme": {
+    "primary": "indigo",
+    "accents": "blue",
+    "warn": "red",
+    "background": "grey",
+    "palette": "light"
+   }
+  },
+  "site": {
+   "name": "NOC - Server Room A",
+   "hideToolbar": "false",
+   "allowSwipe": "false",
+   "lockMenu": "false",
+   "allowTempTheme": "true",
+   "dateFormat": "DD/MM/YYYY",
+   "sizes": {
+    "sx": 48,
+    "sy": 48,
+    "gx": 6,
+    "gy": 6,
+    "cx": 6,
+    "cy": 6,
+    "px": 0,
+    "py": 0
+   }
+  }
+ },
+ {
+  "id": "tab1",
+  "type": "ui_tab",
+  "name": "Server Room A",
+  "icon": "dashboard",
+  "order": 1,
+  "disabled": false,
+  "hidden": false
+ },
+ {
+  "id": "grp_status",
+  "type": "ui_group",
+  "name": "STATUS GLOBAL",
+  "tab": "tab1",
+  "order": 1,
+  "disp": false,
+  "width": "16",
+  "collapse": false
+ },
+ {
+  "id": "grp_gauge",
+  "type": "ui_group",
+  "name": "PARAMETER KRITIKAL",
+  "tab": "tab1",
+  "order": 2,
+  "disp": true,
+  "width": "12",
+  "collapse": false
+ },
+ {
+  "id": "grp_trend",
+  "type": "ui_group",
+  "name": "TREN 15 MENIT",
+  "tab": "tab1",
+  "order": 3,
+  "disp": true,
+  "width": "16",
+  "collapse": false
+ },
+ {
+  "id": "grp_ctrl",
+  "type": "ui_group",
+  "name": "STATUS & KONTROL",
+  "tab": "tab1",
+  "order": 4,
+  "disp": true,
+  "width": "12",
+  "collapse": false
+ },
+ {
+  "id": "mqtt_tele",
+  "type": "mqtt in",
+  "z": "tab_flow",
+  "name": "Telemetry",
+  "topic": "datacenter/roomA/telemetry",
+  "qos": "0",
+  "datatype": "json",
+  "broker": "broker1",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 110,
+  "y": 120,
+  "wires": [
+   [
+    "fn_split"
+   ]
+  ]
+ },
+ {
+  "id": "fn_split",
+  "type": "function",
+  "z": "tab_flow",
+  "name": "Pisah JSON + Validasi",
+  "func": "// Pisahkan JSON telemetri + validasi\nconst d = msg.payload;\nif (!d || typeof d !== 'object') { node.warn('Payload bukan JSON'); return null; }\nconst keys = ['temperature','humidity','power_watt','smoke_ppm'];\nif (!keys.every(k => typeof d[k] === 'number' && isFinite(d[k]))) {\n  node.warn('Payload tidak lengkap: ' + JSON.stringify(d)); return null;\n}\nreturn [\n  { payload: d.temperature, topic: 'Suhu (°C)' },        // -> Gauge Suhu + Chart\n  { payload: d.humidity,    topic: 'Kelembapan (%)' },   // -> Chart\n  { payload: d.power_watt,  topic: 'Daya' },              // -> Gauge Daya\n  { payload: d },                                         // -> Rule Engine\n  { payload: 'beat' }                                     // -> Watchdog koneksi\n];",
+  "outputs": 5,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 330,
+  "y": 120,
+  "wires": [
+   [
+    "g_temp",
+    "chart"
+   ],
+   [
+    "chart"
+   ],
+   [
+    "g_power"
+   ],
+   [
+    "fn_rule"
+   ],
+   [
+    "wd"
+   ]
+  ]
+ },
+ {
+  "id": "g_temp",
+  "type": "ui_gauge",
+  "z": "tab_flow",
+  "name": "Gauge Suhu",
+  "group": "grp_gauge",
+  "order": 1,
+  "width": "6",
+  "height": "5",
+  "gtype": "gage",
+  "title": "SUHU RACK",
+  "label": "°C",
+  "format": "{{value | number:1}}",
+  "min": 15,
+  "max": 45,
+  "colors": [
+   "#2e7d32",
+   "#f9a825",
+   "#c62828"
+  ],
+  "seg1": "25",
+  "seg2": "30",
+  "diff": false,
+  "className": "",
+  "x": 600,
+  "y": 60,
+  "wires": []
+ },
+ {
+  "id": "g_power",
+  "type": "ui_gauge",
+  "z": "tab_flow",
+  "name": "Gauge Daya",
+  "group": "grp_gauge",
+  "order": 2,
+  "width": "6",
+  "height": "5",
+  "gtype": "gage",
+  "title": "DAYA LISTRIK",
+  "label": "Watt",
+  "format": "{{value}}",
+  "min": 0,
+  "max": 3000,
+  "colors": [
+   "#2e7d32",
+   "#f9a825",
+   "#c62828"
+  ],
+  "seg1": "2000",
+  "seg2": "2500",
+  "diff": false,
+  "className": "",
+  "x": 600,
+  "y": 120,
+  "wires": []
+ },
+ {
+  "id": "chart",
+  "type": "ui_chart",
+  "z": "tab_flow",
+  "name": "Chart Suhu+Kelembapan",
+  "group": "grp_trend",
+  "order": 1,
+  "width": "16",
+  "height": "9",
+  "label": "Suhu (°C) & Kelembapan (%) — 15 menit terakhir",
+  "chartType": "line",
+  "legend": "true",
+  "xformat": "HH:mm:ss",
+  "interpolate": "linear",
+  "nodata": "Menunggu data...",
+  "dot": false,
+  "ymin": "10",
+  "ymax": "90",
+  "removeOlder": "15",
+  "removeOlderPoints": "",
+  "removeOlderUnit": "60",
+  "cutout": 0,
+  "useOneColor": false,
+  "useUTC": false,
+  "colors": [
+   "#ef5350",
+   "#42a5f5",
+   "#ffa726",
+   "#66bb6a",
+   "#ab47bc",
+   "#8d6e63",
+   "#26c6da",
+   "#bdbdbd",
+   "#ffee58"
+  ],
+  "outputs": 1,
+  "useDifferentColor": false,
+  "className": "",
+  "x": 620,
+  "y": 180,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "fn_rule",
+  "type": "function",
+  "z": "tab_flow",
+  "name": "Rule Engine Alerting",
+  "func": "// ===== Rule Engine Alerting: Threshold + Hysteresis + Debounce + Cooldown =====\nconst C = {\n  temp:  { warn: 25, crit: 30, hysWarn: 0.5, hysCrit: 1.0 },\n  smoke: { crit: 50, hys: 5 },\n  confirm: { temp: 2, smoke: 1 },   // pembacaan berturut-turut sebelum Critical (asap langsung)\n  cooldownMs: 5 * 60 * 1000         // pengingat ulang bila masih Critical\n};\nconst d = msg.payload;\nconst now = Date.now();\nconst s = context.get('s') || { lvl:{temp:'NORMAL',smoke:'NORMAL'}, n:{temp:0,smoke:0}, last:{temp:0,smoke:0} };\nconst RANK = { NORMAL:0, WARNING:1, CRITICAL:2 };\n\nfunction evaluate(key, value) {\n  const prev = s.lvl[key];\n  let raw, out;\n  if (key === 'temp') {\n    raw = value > C.temp.crit ? 'CRITICAL' : (value >= C.temp.warn ? 'WARNING' : 'NORMAL');\n    out = raw;\n    // hysteresis saat turun\n    if (prev === 'CRITICAL' && value > C.temp.crit - C.temp.hysCrit) out = 'CRITICAL';          // tetap Critical sampai <= 29\n    else if (prev === 'WARNING' && raw === 'NORMAL' && value >= C.temp.warn - C.temp.hysWarn) out = 'WARNING'; // tetap Warning sampai < 24.5\n  } else {\n    raw = value >= C.smoke.crit ? 'CRITICAL' : 'NORMAL';\n    out = raw;\n    if (prev === 'CRITICAL' && value >= C.smoke.crit - C.smoke.hys) out = 'CRITICAL';           // tetap Critical sampai < 45\n  }\n  // debounce saat naik ke Critical\n  if (out === 'CRITICAL' && prev !== 'CRITICAL') {\n    s.n[key] += 1;\n    if (s.n[key] < C.confirm[key]) out = prev; else s.n[key] = 0;\n  } else { s.n[key] = 0; }\n  return out;\n}\n\nconst names = { temp:'Suhu', smoke:'Asap' };\nconst vals  = { temp: d.temperature, smoke: d.smoke_ppm };\nconst units = { temp:'°C', smoke:' ppm' };\nconst events = [];\nfor (const k of ['temp','smoke']) {\n  const prev = s.lvl[k];\n  const cur = evaluate(k, vals[k]);\n  if (cur === 'CRITICAL' && prev !== 'CRITICAL')              { events.push({t:'NEW', k});     s.last[k] = now; }\n  else if (cur === 'CRITICAL' && now - s.last[k] >= C.cooldownMs) { events.push({t:'REMIND', k}); s.last[k] = now; }\n  else if (prev === 'CRITICAL' && cur !== 'CRITICAL')         { events.push({t:'RECOVER', k}); }\n  s.lvl[k] = cur;\n}\ncontext.set('s', s);\n\nconst tempL = s.lvl.temp, smokeL = s.lvl.smoke;\nconst level = RANK[tempL] >= RANK[smokeL] ? tempL : smokeL;\nconst parts = [];\nif (tempL !== 'NORMAL')  parts.push('Suhu ' + d.temperature.toFixed(1) + '°C (' + tempL + ')');\nif (smokeL !== 'NORMAL') parts.push('Asap ' + d.smoke_ppm + ' ppm (' + smokeL + ')');\nconst text = level === 'NORMAL' ? 'SEMUA PARAMETER NORMAL'\n           : (level === 'CRITICAL' ? '🚨 CRITICAL — ' : '⚠️ WARNING — ') + parts.join(' | ');\n\nlet tg = null, toast = null;\nif (events.length) {\n  const lines = events.map(e => {\n    const base = names[e.k] + ' ' + vals[e.k] + units[e.k];\n    if (e.t === 'NEW')    return '🚨 <b>CRITICAL</b> — ' + base;\n    if (e.t === 'REMIND') return '⏰ <b>MASIH CRITICAL</b> — ' + base;\n    return '✅ <b>PULIH</b> — ' + base;\n  });\n  const msgText = '<b>PT Nusantara Cloud Data — Server Room A</b>\\nRack: ' + d.rack_id + '\\n' + lines.join('\\n') +\n                  '\\nWaktu: ' + new Date().toLocaleString('id-ID', {timeZone:'Asia/Jakarta'});\n  const token = env.get('TELEGRAM_TOKEN'), chat = env.get('TELEGRAM_CHAT_ID');\n  if (token && chat) {\n    tg = { url: 'https://api.telegram.org/bot' + token + '/sendMessage',\n           headers: {'Content-Type':'application/json'},\n           payload: { chat_id: chat, text: msgText, parse_mode: 'HTML' } };\n  } else node.warn('TELEGRAM_TOKEN / TELEGRAM_CHAT_ID belum diset');\n  const nw = events.filter(e => e.t === 'NEW');\n  if (nw.length) toast = { topic: '🚨 CRITICAL ALERT', payload: nw.map(e => names[e.k] + ' ' + vals[e.k] + units[e.k]).join(' | ') };\n}\nreturn [ { payload: { level, tempLevel: tempL, smokeLevel: smokeL, text, d } }, tg, toast ];",
+  "outputs": 3,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 330,
+  "y": 260,
+  "wires": [
+   [
+    "banner",
+    "kpi"
+   ],
+   [
+    "http_tg"
+   ],
+   [
+    "toast"
+   ]
+  ]
+ },
+ {
+  "id": "banner",
+  "type": "ui_template",
+  "z": "tab_flow",
+  "group": "grp_status",
+  "name": "Banner Alarm",
+  "order": 1,
+  "width": "16",
+  "height": "2",
+  "format": "<style>\n@keyframes nzblink{0%,100%{opacity:1}50%{opacity:.6}}\n.nz-banner{display:flex;align-items:center;justify-content:center;height:96px;padding:0 16px;border-radius:8px;text-align:center;font-weight:800;font-size:26px;letter-spacing:.5px;color:#fff}\n.nz-NORMAL{background:#2e7d32}\n.nz-WARNING{background:#f9a825;color:#1a1a1a}\n.nz-CRITICAL{background:#c62828;animation:nzblink 1s infinite}\n.nz-row{display:flex;justify-content:space-between;align-items:center;padding:7px 4px;font-size:16px;border-bottom:1px solid #e3e8ec}\n.nz-row:last-child{border-bottom:none}\n.nz-row>span:first-child{color:#455a64}\n.nz-row b{font-size:18px;color:#111}\n.nz-pill{padding:3px 16px;border-radius:12px;font-weight:700;font-size:16px;color:#fff}\n.nz-badge{padding:8px;border-radius:8px;text-align:center;font-weight:700;font-size:15px;letter-spacing:.5px;color:#fff}\n.nz-ok{background:#2e7d32}.nz-off{background:#616161}\n</style>\n<div ng-if=\"!msg.payload\" class=\"nz-banner nz-off\">MENUNGGU DATA...</div>\n<div ng-if=\"msg.payload\" class=\"nz-banner\" ng-class=\"'nz-' + msg.payload.level\">{{msg.payload.text}}</div>",
+  "storeOutMessages": true,
+  "fwdInMessages": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 600,
+  "y": 240,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "kpi",
+  "type": "ui_template",
+  "z": "tab_flow",
+  "group": "grp_ctrl",
+  "name": "Kartu Parameter",
+  "order": 2,
+  "width": "12",
+  "height": "4",
+  "format": "<style>\n@keyframes nzblink{0%,100%{opacity:1}50%{opacity:.6}}\n.nz-banner{display:flex;align-items:center;justify-content:center;height:96px;padding:0 16px;border-radius:8px;text-align:center;font-weight:800;font-size:26px;letter-spacing:.5px;color:#fff}\n.nz-NORMAL{background:#2e7d32}\n.nz-WARNING{background:#f9a825;color:#1a1a1a}\n.nz-CRITICAL{background:#c62828;animation:nzblink 1s infinite}\n.nz-row{display:flex;justify-content:space-between;align-items:center;padding:7px 4px;font-size:16px;border-bottom:1px solid #e3e8ec}\n.nz-row:last-child{border-bottom:none}\n.nz-row>span:first-child{color:#455a64}\n.nz-row b{font-size:18px;color:#111}\n.nz-pill{padding:3px 16px;border-radius:12px;font-weight:700;font-size:16px;color:#fff}\n.nz-badge{padding:8px;border-radius:8px;text-align:center;font-weight:700;font-size:15px;letter-spacing:.5px;color:#fff}\n.nz-ok{background:#2e7d32}.nz-off{background:#616161}\n</style>\n<div ng-if=\"msg.payload.d\">\n  <div class=\"nz-row\"><span>Rack</span><b>{{msg.payload.d.rack_id}}</b></div>\n  <div class=\"nz-row\"><span>Suhu</span><span class=\"nz-pill\" ng-class=\"'nz-' + msg.payload.tempLevel\">{{msg.payload.d.temperature | number:1}} °C</span></div>\n  <div class=\"nz-row\"><span>Kelembapan</span><b>{{msg.payload.d.humidity | number:1}} %</b></div>\n  <div class=\"nz-row\"><span>Asap</span><span class=\"nz-pill\" ng-class=\"'nz-' + msg.payload.smokeLevel\">{{msg.payload.d.smoke_ppm}} ppm</span></div>\n  <div class=\"nz-row\"><span>Daya</span><b>{{msg.payload.d.power_watt}} W</b></div>\n</div>",
+  "storeOutMessages": true,
+  "fwdInMessages": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 610,
+  "y": 290,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "http_tg",
+  "type": "http request",
+  "z": "tab_flow",
+  "name": "Telegram sendMessage",
+  "method": "POST",
+  "ret": "obj",
+  "paytoqs": "ignore",
+  "url": "",
+  "tls": "",
+  "persist": false,
+  "proxy": "",
+  "insecureHTTPParser": false,
+  "authType": "",
+  "senderr": false,
+  "headers": [],
+  "x": 620,
+  "y": 350,
+  "wires": [
+   [
+    "dbg_tg"
+   ]
+  ]
+ },
+ {
+  "id": "dbg_tg",
+  "type": "debug",
+  "z": "tab_flow",
+  "name": "Respon Telegram",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "x": 850,
+  "y": 350,
+  "wires": []
+ },
+ {
+  "id": "toast",
+  "type": "ui_toast",
+  "z": "tab_flow",
+  "position": "dialog",
+  "displayTime": "3",
+  "highlight": "",
+  "sendall": true,
+  "outputs": 1,
+  "ok": "Acknowledge",
+  "cancel": "",
+  "raw": false,
+  "className": "",
+  "topic": "",
+  "name": "Popup Critical",
+  "x": 610,
+  "y": 400,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "wd",
+  "type": "trigger",
+  "z": "tab_flow",
+  "name": "Watchdog ESP32 (6 dtk)",
+  "op1": "ONLINE",
+  "op2": "OFFLINE",
+  "op1type": "str",
+  "op2type": "str",
+  "duration": "6",
+  "extend": true,
+  "overrideDelay": false,
+  "units": "s",
+  "reset": "",
+  "bytopic": "all",
+  "outputs": 1,
+  "x": 340,
+  "y": 340,
+  "wires": [
+   [
+    "badge"
+   ]
+  ]
+ },
+ {
+  "id": "badge",
+  "type": "ui_template",
+  "z": "tab_flow",
+  "group": "grp_ctrl",
+  "name": "Status Koneksi",
+  "order": 1,
+  "width": "12",
+  "height": "1",
+  "format": "<style>\n@keyframes nzblink{0%,100%{opacity:1}50%{opacity:.6}}\n.nz-banner{display:flex;align-items:center;justify-content:center;height:96px;padding:0 16px;border-radius:8px;text-align:center;font-weight:800;font-size:26px;letter-spacing:.5px;color:#fff}\n.nz-NORMAL{background:#2e7d32}\n.nz-WARNING{background:#f9a825;color:#1a1a1a}\n.nz-CRITICAL{background:#c62828;animation:nzblink 1s infinite}\n.nz-row{display:flex;justify-content:space-between;align-items:center;padding:7px 4px;font-size:16px;border-bottom:1px solid #e3e8ec}\n.nz-row:last-child{border-bottom:none}\n.nz-row>span:first-child{color:#455a64}\n.nz-row b{font-size:18px;color:#111}\n.nz-pill{padding:3px 16px;border-radius:12px;font-weight:700;font-size:16px;color:#fff}\n.nz-badge{padding:8px;border-radius:8px;text-align:center;font-weight:700;font-size:15px;letter-spacing:.5px;color:#fff}\n.nz-ok{background:#2e7d32}.nz-off{background:#616161}\n</style>\n<div class=\"nz-badge\" ng-class=\"msg.payload=='ONLINE' ? 'nz-ok' : 'nz-off'\">● ESP32 : {{msg.payload || 'MENUNGGU'}}</div>",
+  "storeOutMessages": true,
+  "fwdInMessages": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 610,
+  "y": 450,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "sw_fan",
+  "type": "ui_switch",
+  "z": "tab_flow",
+  "name": "Toggle Exhaust Fan",
+  "label": "Exhaust Fan Darurat",
+  "tooltip": "",
+  "group": "grp_ctrl",
+  "order": 3,
+  "width": "12",
+  "height": "1",
+  "passthru": false,
+  "decouple": "true",
+  "topic": "fan",
+  "topicType": "str",
+  "style": "",
+  "onvalue": "ON",
+  "onvalueType": "str",
+  "onicon": "",
+  "oncolor": "",
+  "offvalue": "OFF",
+  "offvalueType": "str",
+  "officon": "",
+  "offcolor": "",
+  "animate": true,
+  "className": "",
+  "x": 130,
+  "y": 480,
+  "wires": [
+   [
+    "fn_cmd"
+   ]
+  ]
+ },
+ {
+  "id": "fn_cmd",
+  "type": "function",
+  "z": "tab_flow",
+  "name": "Bentuk JSON Perintah",
+  "func": "// Perintah aktuator -> JSON\nreturn { payload: { rack_id: 'ALL', fan: msg.payload, ts: Date.now() } };",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 340,
+  "y": 480,
+  "wires": [
+   [
+    "mqtt_cmd"
+   ]
+  ]
+ },
+ {
+  "id": "mqtt_cmd",
+  "type": "mqtt out",
+  "z": "tab_flow",
+  "name": "Control Fan",
+  "topic": "datacenter/roomA/control/fan",
+  "qos": "1",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker1",
+  "x": 570,
+  "y": 500,
+  "wires": []
+ },
+ {
+  "id": "mqtt_stat",
+  "type": "mqtt in",
+  "z": "tab_flow",
+  "name": "Status Fan (feedback)",
+  "topic": "datacenter/roomA/status/fan",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker1",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 150,
+  "y": 540,
+  "wires": [
+   [
+    "sw_fan"
+   ]
+  ]
+ },
+ {
+  "id": "ui_css",
+  "type": "ui_template",
+  "z": "tab_flow",
+  "group": "",
+  "name": "Gaya Tampilan",
+  "order": 0,
+  "width": 0,
+  "height": 0,
+  "format": "<style>\n.nr-dashboard-cardtitle{color:#01579b !important;font-weight:700 !important;font-size:16px !important;letter-spacing:.6px}\n.nr-dashboard-cardpanel{border-radius:8px !important;box-shadow:0 1px 4px rgba(0,0,0,.15) !important}\n</style>",
+  "storeOutMessages": false,
+  "fwdInMessages": false,
+  "resendOnRefresh": false,
+  "templateScope": "global",
+  "className": "",
+  "x": 600,
+  "y": 500,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "sim_c",
+  "type": "comment",
+  "z": "tab_flow",
+  "name": "SIMULATOR ESP32 (nonaktifkan bila ESP32 asli sudah dipakai)",
+  "info": "",
+  "x": 300,
+  "y": 630,
+  "wires": []
+ },
+ {
+  "id": "sim_start",
+  "type": "inject",
+  "z": "tab_flow",
+  "name": "START simulasi",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": false,
+  "topic": "",
+  "payload": "",
+  "payloadType": "date",
+  "x": 130,
+  "y": 680,
+  "wires": [
+   [
+    "sim_on"
+   ]
+  ]
+ },
+ {
+  "id": "sim_stop",
+  "type": "inject",
+  "z": "tab_flow",
+  "name": "STOP simulasi",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": false,
+  "topic": "",
+  "payload": "",
+  "payloadType": "date",
+  "x": 130,
+  "y": 730,
+  "wires": [
+   [
+    "sim_off"
+   ]
+  ]
+ },
+ {
+  "id": "sim_on",
+  "type": "function",
+  "z": "tab_flow",
+  "name": "simOn = true",
+  "func": "flow.set('simOn', true);\nnode.status({fill:'green',shape:'dot',text:'RUNNING'});\nreturn null;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 350,
+  "y": 680,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "sim_off",
+  "type": "function",
+  "z": "tab_flow",
+  "name": "simOn = false",
+  "func": "flow.set('simOn', false);\nnode.status({fill:'grey',shape:'dot',text:'STOPPED'});\nreturn null;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 350,
+  "y": 730,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "sim_tick",
+  "type": "inject",
+  "z": "tab_flow",
+  "name": "tiap 2 detik",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "2",
+  "crontab": "",
+  "once": false,
+  "topic": "",
+  "payload": "",
+  "payloadType": "date",
+  "x": 130,
+  "y": 800,
+  "wires": [
+   [
+    "sim_gen"
+   ]
+  ]
+ },
+ {
+  "id": "sim_gen",
+  "type": "function",
+  "z": "tab_flow",
+  "name": "Generator sensor dinamis",
+  "func": "\nif (!flow.get('simOn')) return null;\nconst now = Date.now();\nconst ph = 2 * Math.PI * (now % 180000) / 180000;   // siklus 3 menit\nconst r = a => (Math.random() - 0.5) * 2 * a;\nconst t = 27.5 + 6 * Math.sin(ph) + r(0.3);          // ~21.5 - 33.5 C\nconst h = 60 + 8 * Math.sin(ph - 0.6) + r(1);\nconst p = 2000 + 700 * Math.sin(ph + 0.3) + r(40);\nconst s = 12 + r(4);\nmsg.payload = { rack_id:'RACK-01', temperature:+t.toFixed(1), humidity:+h.toFixed(1),\n                power_watt:Math.round(p), smoke_ppm:Math.round(s) };\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 380,
+  "y": 800,
+  "wires": [
+   [
+    "sim_pub"
+   ]
+  ]
+ },
+ {
+  "id": "sim_pub",
+  "type": "mqtt out",
+  "z": "tab_flow",
+  "name": "pub telemetry (TLS)",
+  "topic": "datacenter/roomA/telemetry",
+  "qos": "1",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "application/json",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker1",
+  "x": 650,
+  "y": 800,
+  "wires": []
+ },
+ {
+  "id": "sim_fin",
+  "type": "mqtt in",
+  "z": "tab_flow",
+  "name": "perintah fan",
+  "topic": "datacenter/roomA/control/fan",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "broker1",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 130,
+  "y": 870,
+  "wires": [
+   [
+    "sim_ffn"
+   ]
+  ]
+ },
+ {
+  "id": "sim_ffn",
+  "type": "function",
+  "z": "tab_flow",
+  "name": "Aktuator ESP32 (simulasi)",
+  "func": "\n// Simulasi aktuator ESP32: baca perintah, balas status (konfirmasi dua arah)\nconst c = msg.payload;\nconst v = (c && typeof c === 'object') ? c.fan : c;\nif (v !== 'ON' && v !== 'OFF') return null;\nreturn { payload: v };\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 380,
+  "y": 870,
+  "wires": [
+   [
+    "sim_fout"
+   ]
+  ]
+ },
+ {
+  "id": "sim_fout",
+  "type": "mqtt out",
+  "z": "tab_flow",
+  "name": "status fan",
+  "topic": "datacenter/roomA/status/fan",
+  "qos": "1",
+  "retain": "true",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker1",
+  "x": 650,
+  "y": 870,
+  "wires": []
+ },
+ {
+  "id": "sim_auto",
+  "type": "inject",
+  "z": "tab_flow",
+  "name": "saat server start",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "8",
+  "topic": "",
+  "payload": "",
+  "payloadType": "date",
+  "x": 130,
+  "y": 940,
+  "wires": [
+   [
+    "sim_autofn"
+   ]
+  ]
+ },
+ {
+  "id": "sim_autofn",
+  "type": "function",
+  "z": "tab_flow",
+  "name": "Autostart jika SIM_AUTOSTART=true",
+  "func": "if (env.get('SIM_AUTOSTART') !== 'true') return null;\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 400,
+  "y": 940,
+  "wires": [
+   [
+    "sim_on"
+   ]
+  ]
+ }
+]
